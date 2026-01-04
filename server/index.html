@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YoVille Private Server</title>
+    <script src="YoVilleApp.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; }
+        #gameContainer { width: 100%; height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="gameContainer"></div>
+    <script>
+        window.startProjectAvailable = function() {
+            var flashVars = {
+                "game_control_server": "http://localhost:8080/",
+                "psh": "dummy_hash",
+                "userJSON": JSON.stringify({ fb_sig_user: "1", snapi_auth: "dummy_auth" }),
+                "playersJSON": JSON.stringify([{id: "1", var: "0"}]),
+                "casinoLockout": "0",
+                "isAppUser": "true",
+                "fb_sig_user": "1",
+                "fb_sig_session_key": "dummy_key",
+                "zynga_session_id": "dummy_z_session",
+                "z_uid": "1",
+                "sn_uid": "1",
+                "app_url": "http://localhost:8080/"
+            };
+
+            var params = {
+                parent: "gameContainer",
+                width: "100%",
+                height: "100%",
+                wmode: "direct" // or "gpu"
+            };
+
+            var attributes = {};
+
+            startProject(document.getElementById("gameContainer"), "http://localhost:8080/", flashVars, attributes, function(stage) {
+                console.log("Stage created!");
+            });
+        };
+    </script>
+</body>
+</html>
